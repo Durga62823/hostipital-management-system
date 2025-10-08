@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('../controllers/patientallocationController');
+const { protect, authorize } = require('../middlewares/auth');
+router.post('/', controller.createAllocation);
+router.get('/',protect, authorize('Admin', 'Doctor', 'Nurse'), controller.getAllocations);
+router.get('/:id', controller.getAllocationById);
+router.put('/:id', controller.updateAllocation);
+router.delete('/:id', controller.deleteAllocation);
+router.post('/:id/discharge', controller.dischargeAllocation);
+module.exports = router;
